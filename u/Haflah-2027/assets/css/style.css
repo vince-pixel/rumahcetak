@@ -1,0 +1,1305 @@
+/* =========================================================
+   UNDANGAN WEB HAFLAH ROJABIYAH & HAUL KH. ABU SA'ID KE-53
+   Presisi Layout sampul1.jpg, Pemecahan Responsif Rojab | iyah,
+   True Glassmorphism & Logo Kaligrafi Footer Bawah Center
+   ========================================================= */
+
+:root {
+  --royal-deep: #210f57;
+  --royal-purple: #382384;
+  --royal-violet: #5a27a1;
+  --lavender-accent: #7f69bd;
+  --lavender-pill: #c5bfe3;
+  --lavender-soft: #f2effc;
+  --outer-backdrop: #e2def0;
+  --text-main: #211642;
+  --text-muted: #4b4368;
+  --white: #ffffff;
+
+  /* Variabel True Frosted Glassmorphism */
+  --glass-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(235, 230, 252, 0.22) 100%);
+  --glass-surface-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(235, 230, 252, 0.34) 100%);
+  --glass-purple-tint: linear-gradient(135deg, rgba(90, 39, 161, 0.74) 0%, rgba(33, 15, 87, 0.84) 100%);
+  --glass-border-light: rgba(255, 255, 255, 0.78);
+  --glass-border-purple: rgba(56, 35, 132, 0.16);
+  --glass-specular: inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(56, 35, 132, 0.08);
+  --shadow-glass: 0 10px 30px rgba(33, 15, 87, 0.1);
+  --radius-md: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--outer-backdrop);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#yt-audio-wrapper {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  top: -100px;
+  left: -100px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* =========================================================
+   BACKGROUND KAIN SUTRA PUTIH (background.jpg)
+   ========================================================= */
+.silk-photo-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(235, 230, 252, 0.18) 100%),
+    url('../images/background.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* =========================================================
+   PANEL KANAN UNGU ROYAL (38% — GARIS BATAS TEPAT DI 62%)
+   ========================================================= */
+.split-purple-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 38%;
+  z-index: 1;
+  background: linear-gradient(165deg, var(--royal-violet) 0%, var(--royal-purple) 48%, var(--royal-deep) 100%);
+  box-shadow: -6px 0 22px rgba(33, 15, 87, 0.18);
+  overflow: hidden;
+}
+
+.panel-silk-sheen {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  background-image: url('../images/background.jpg');
+  background-size: cover;
+  background-position: right center;
+  mix-blend-mode: overlay;
+}
+
+/* Lencana Sudut Kiri Atas (Selasa, 5 Januari 2027) */
+.corner-arc-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  background: linear-gradient(135deg, var(--royal-deep), var(--royal-purple));
+  color: var(--white);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.48rem 1.1rem 0.54rem 0.85rem;
+  border-radius: 0 0 28px 0;
+  box-shadow: 0 4px 12px rgba(33, 15, 87, 0.22);
+}
+
+/* =========================================================
+   ASET LOGO, HAFLAH MEPET BATAS PUTIH & ROJAB | IYAH TERPISAH
+   ========================================================= */
+.kop-split-mask {
+  width: 100%;
+  aspect-ratio: 5 / 1;
+  background-color: var(--royal-purple);
+  -webkit-mask-image: url('../images/kop pondok.png');
+  mask-image: url('../images/kop pondok.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+}
+
+.cover-kop-wrap {
+  width: calc(62% - 1.35rem);
+  margin-bottom: 0.6rem;
+}
+
+/* Baris Sejajar Horizontal: Logo 53 Kiri + Tipografi Split */
+.emblem-title-lockup {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 0.2rem;
+}
+
+.logo53-side-mask {
+  width: clamp(68px, 19.5vw, 96px);
+  aspect-ratio: 11 / 10;
+  flex-shrink: 0;
+  margin-right: 0.4rem;
+  background: linear-gradient(180deg, var(--royal-violet) 0%, var(--royal-purple) 100%);
+  -webkit-mask-image: url('../images/logo 53.png');
+  mask-image: url('../images/logo 53.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Pembungkus Tipografi Split (Menempati Sisa Lebar di Kanan Logo 53) */
+.haflah-split-typography {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Zona Area Putih Kiri: Tepat sampai garis batas 62% bingkai */
+.haflah-white-zone {
+  width: calc(62% - 1.1rem - clamp(68px, 19.5vw, 96px) - 0.4rem);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+}
+
+/* Kata 'Haflah': Mepet ke kanan area putih dengan jarak aman 8px dari garis batas */
+.word-haflah {
+  display: block;
+  font-family: 'Cormorant Garamond', 'Amiri', serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 6.8vw, 2.55rem);
+  color: var(--royal-purple);
+  line-height: 0.94;
+  padding-right: 8px;
+  margin-bottom: 0.08rem;
+  white-space: nowrap;
+}
+
+/* Bagian Pertama 'Rojab': Menempel tepat di garis batas kanan area putih */
+.word-rojab-group {
+  margin: 0;
+  padding: 0;
+  line-height: 0.96;
+  font-family: 'Cormorant Garamond', 'Amiri', serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 7.5vw, 2.8rem);
+}
+
+.word-rojab {
+  display: inline-block;
+  color: var(--royal-purple);
+  letter-spacing: -0.01em;
+}
+
+/* Bagian Kedua 'iyah': Menyambung tepat di seberang garis batas (area ungu) */
+.word-iyah {
+  display: inline-block;
+  font-family: 'Cormorant Garamond', 'Amiri', serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 7.5vw, 2.8rem);
+  line-height: 0.96;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  padding-left: 1px;
+  white-space: nowrap;
+}
+
+/* Blok Sub-Judul 3 Baris Rata Kiri-Kanan Presisi (Justified Block Width) */
+.cover-sub-block {
+  position: relative;
+  z-index: 4;
+  width: calc(62% - 1.35rem);
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.justified-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.justified-line.line-1 {
+  font-size: clamp(0.76rem, 3.1vw, 0.98rem);
+  font-weight: 700;
+  color: var(--royal-deep);
+  letter-spacing: 0.015em;
+  line-height: 1.25;
+}
+
+.justified-line.line-2 {
+  font-size: clamp(0.75rem, 3.05vw, 0.96rem);
+  font-weight: 700;
+  color: var(--royal-deep);
+  letter-spacing: 0.015em;
+  line-height: 1.25;
+}
+
+.justified-line.line-3 {
+  font-size: clamp(0.61rem, 2.48vw, 0.78rem);
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  margin-top: 0.06rem;
+}
+
+/* Kaligrafi Vertikal Besar Memenuhi Panel Ungu Kanan + Efek Emboss */
+.right-kaligrafi-showcase {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.5%;
+  bottom: 2.2rem;
+  width: 35%;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kaligrafi-right-mask {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #ffffff 0%, #e4dcff 45%, #a796e8 100%);
+  -webkit-mask-image: url('../images/kaligrafi.png');
+  mask-image: url('../images/kaligrafi.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.emboss-effect {
+  filter:
+    drop-shadow(-1.5px -1.5px 1px rgba(255, 255, 255, 0.75))
+    drop-shadow(2.5px 3.5px 3px rgba(14, 5, 42, 0.85))
+    drop-shadow(0 0 12px rgba(197, 191, 227, 0.25));
+}
+
+/* =========================================================
+   SAMPUL PEMBUKA (ANIMASI MENGHILANG / FADE-OUT)
+   ========================================================= */
+.cover-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: var(--outer-backdrop);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  overflow-y: auto;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.cover-overlay.opened {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.cover-mobile-frame {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100%;
+  margin: 0 auto;
+  background-color: var(--white);
+  box-shadow: 0 0 45px rgba(33, 15, 87, 0.18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cover-split-top {
+  position: relative;
+  z-index: 3;
+  padding: 2.55rem 0 1.85rem 1.1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Bidang Bawah Miring Ungu Royal Gelap */
+.cover-slanted-bottom {
+  position: relative;
+  z-index: 5;
+  background: linear-gradient(160deg, var(--royal-purple) 0%, var(--royal-deep) 100%);
+  color: var(--white);
+  padding: 2.65rem 1.35rem 1.75rem;
+  margin-top: -1.6rem;
+  clip-path: polygon(0 0, 100% 34px, 100% 100%, 0 100%);
+  text-align: center;
+}
+
+.slanted-kepada {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lavender-pill);
+  margin-bottom: 0.5rem;
+}
+
+/* Kapsul Penerima Tamu dengan Efek Kaca Transparan */
+.guest-glass-pill {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto 0.95rem;
+  padding: 0.62rem 1.2rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 20px rgba(17, 6, 48, 0.28);
+  border-radius: 999px;
+}
+
+.guest-pill-name {
+  display: block;
+  font-size: clamp(0.95rem, 3.6vw, 1.08rem);
+  font-weight: 800;
+  color: var(--white);
+  word-break: break-word;
+  line-height: 1.25;
+}
+
+.guest-pill-place {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--lavender-pill);
+}
+
+/* Tombol Buka Undangan dengan Efek Kaca Transparan */
+.btn-glass-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: var(--royal-deep);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 0.52rem 0.55rem 0.52rem 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.95), 0 8px 22px rgba(17, 6, 48, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-glass-open:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.btn-circle-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(56, 35, 132, 0.92);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   KONTAINER UTAMA MOBILE-LOCKED VIEWPORT
+   ========================================================= */
+.mobile-viewport-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--white);
+  box-shadow: 0 0 45px rgba(33, 15, 87, 0.16);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  flex: 1;
+}
+
+/* =========================================================
+   KUNCI LAYAR PERTAMA (100DVH PENUH SETELAH BUKA UNDANGAN)
+   ========================================================= */
+.first-screen-lock {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 4.5rem;
+}
+
+.split-hero-card {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-split-inner {
+  position: relative;
+  z-index: 3;
+  padding: 2.5rem 0 1.65rem 1.1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-slanted-foot {
+  position: relative;
+  z-index: 5;
+  background: linear-gradient(90deg, var(--royal-deep), var(--royal-purple));
+  color: var(--lavender-pill);
+  padding: 1.75rem 1.15rem 0.85rem;
+  margin-top: -1.2rem;
+  clip-path: polygon(0 0, 100% 26px, 100% 100%, 0 100%);
+  text-align: center;
+}
+
+.hero-slanted-foot p {
+  font-size: 0.74rem;
+  margin: 0;
+}
+
+.mukadimah-block {
+  padding: 1.05rem 1.35rem 0.25rem;
+}
+
+.mukadimah-text {
+  margin-bottom: 0 !important;
+}
+
+/* Clean Flowing Sections */
+.clean-section {
+  position: relative;
+  padding: 0.25rem 1.25rem;
+}
+
+.arabic-salam {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.35rem, 5vw, 1.55rem);
+  text-align: center;
+  color: var(--royal-purple);
+  margin: 0 0 0.15rem;
+}
+
+.latin-salam {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--royal-violet);
+  margin: 0 0 0.75rem;
+}
+
+.body-text {
+  font-size: clamp(0.84rem, 3vw, 0.91rem);
+  color: var(--text-main);
+  text-align: justify;
+  margin: 0 0 1.1rem;
+}
+
+/* =========================================================
+   TRUE FROSTED GLASSMORPHISM UNTUK SEMUA KARTU & TOMBOL
+   ========================================================= */
+.glass-panel-card {
+  background: var(--glass-surface);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--glass-specular), var(--shadow-glass);
+}
+
+.closing-glass-card {
+  padding: 1.35rem 1.15rem;
+}
+
+.glass-card-header {
+  background: rgba(56, 35, 132, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 0.55rem 1rem;
+  text-align: center;
+}
+
+.glass-card-header span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--royal-purple);
+}
+
+.event-details-grid {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.event-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.theme-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  color: var(--royal-purple);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detail-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--lavender-accent);
+}
+
+.event-detail-row strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--royal-deep);
+}
+
+.event-detail-row small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.speaker-slanted-banner {
+  background: var(--glass-purple-tint);
+  backdrop-filter: blur(14px);
+  color: var(--white);
+  padding: 1.35rem 1rem 1rem;
+  clip-path: polygon(0 16px, 100% 0, 100% 100%, 0 100%);
+  text-align: center;
+}
+
+.speaker-tag {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--lavender-pill);
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.3rem;
+}
+
+.speaker-slanted-banner strong {
+  display: block;
+  font-size: 1.04rem;
+  color: var(--white);
+}
+
+.speaker-slanted-banner span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--lavender-pill);
+}
+
+/* Countdown (Glass Cards) */
+.countdown-wrapper {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.countdown-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--royal-purple);
+  margin: 0 0 0.6rem;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+  margin-bottom: 0.95rem;
+}
+
+.cd-item {
+  background: var(--glass-purple-tint);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-bottom: 3px solid var(--lavender-pill);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(33, 15, 87, 0.15);
+  border-radius: 14px;
+  padding: 0.6rem 0.25rem;
+}
+
+.cd-item span {
+  display: block;
+  font-size: clamp(1.1rem, 4.2vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cd-item small {
+  font-size: 0.7rem;
+  color: var(--lavender-pill);
+}
+
+/* =========================================================
+   TOMBOL-TOMBOL DENGAN EFEK KACA TRANSPARAN (GLASS BUTTONS)
+   ========================================================= */
+.btn-glass-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--glass-purple-tint);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: var(--white);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.74rem 1.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.42), 0 8px 20px rgba(33, 15, 87, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-glass-accent:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(90, 39, 161, 0.86) 0%, rgba(33, 15, 87, 0.94) 100%);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-glass-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-light);
+  color: var(--royal-purple);
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-decoration: none;
+  background: var(--glass-surface-hover);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: var(--glass-specular), 0 6px 16px rgba(33, 15, 87, 0.08);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-glass-primary:hover {
+  background: var(--glass-purple-tint);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
+.btn-glass-secondary {
+  background: var(--glass-purple-tint);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.btn-glass-secondary:hover {
+  transform: translateY(-1px);
+}
+
+/* Split Section Heading */
+.split-section-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.script-mini {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--lavender-accent);
+  line-height: 1;
+}
+
+.split-section-header h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--royal-deep);
+  margin: 0.1rem 0 0.2rem;
+  letter-spacing: 0.02em;
+}
+
+.split-section-header p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Day Tabs (Frosted Glass Effect) */
+.day-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 0.95rem;
+}
+
+.day-tab {
+  background: var(--glass-surface);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 12px;
+  padding: 0.5rem 0.25rem;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text-muted);
+  box-shadow: var(--glass-specular), 0 4px 12px rgba(33, 15, 87, 0.06);
+  transition: all 0.2s ease;
+}
+
+.day-tab .tab-day {
+  display: block;
+  font-size: 0.72rem;
+}
+
+.day-tab .tab-date {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--royal-deep);
+}
+
+.day-tab.active {
+  background: var(--glass-purple-tint);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: var(--white);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 6px 14px rgba(33, 15, 87, 0.22);
+}
+
+.day-tab.active .tab-date {
+  color: var(--white);
+}
+
+/* Timeline (Frosted Glass Cards) */
+.day-banner {
+  background: var(--glass-surface-hover);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: var(--royal-deep);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  padding: 0.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border-light);
+  box-shadow: var(--glass-specular);
+  margin-bottom: 0.85rem;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 1.1rem;
+  border-left: 2px solid rgba(56, 35, 132, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.timeline-item {
+  position: relative;
+  background: var(--glass-surface);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-radius: 16px;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--glass-border-light);
+  box-shadow: var(--glass-specular), 0 6px 18px rgba(33, 15, 87, 0.06);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.46rem;
+  top: 1rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--royal-violet);
+  border: 2px solid var(--white);
+  box-shadow: 0 0 0 2px var(--royal-purple);
+}
+
+.timeline-item.highlight-peak {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(216, 210, 240, 0.42) 100%);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.time-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--glass-purple-tint);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--white);
+  padding: 0.16rem 0.65rem;
+  border-radius: 8px;
+  margin-bottom: 0.35rem;
+}
+
+.timeline-item h4 {
+  font-size: 0.88rem;
+  color: var(--royal-deep);
+  margin: 0.15rem 0 0.2rem;
+  line-height: 1.35;
+}
+
+.timeline-item h4.mt-sub {
+  margin-top: 0.55rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(56, 35, 132, 0.24);
+}
+
+.timeline-item p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.timeline-item ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.nb-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+}
+
+/* Google Maps Frame */
+.map-frame {
+  width: 100%;
+  height: clamp(210px, 52vw, 255px);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--glass-border-light);
+  margin-bottom: 0.75rem;
+  box-shadow: var(--shadow-glass);
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.location-detail {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0 0 0.9rem;
+}
+
+/* Share Helper (Glass Input) */
+.share-helper {
+  margin-top: 0.95rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(56, 35, 132, 0.18);
+}
+
+.share-helper label {
+  display: block;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--royal-deep);
+  margin-bottom: 0.45rem;
+}
+
+.share-input-group {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.share-input-group input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--glass-border-light);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 2px rgba(33, 15, 87, 0.08);
+  color: var(--royal-deep);
+}
+
+.copy-status {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: #166534;
+  min-height: 1.1em;
+}
+
+/* =========================================================
+   FOOTER MIRING UNGU ROYAL GELAP & LOGO KALIGRAFI BAWAH CENTER
+   ========================================================= */
+.slanted-footer {
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(160deg, var(--royal-purple) 0%, var(--royal-deep) 100%);
+  color: var(--white);
+  padding: 2.85rem 1.25rem 5.6rem;
+  margin-top: 0.75rem;
+  clip-path: polygon(0 0, 100% 30px, 100% 100%, 0 100%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.live-stream-box {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  padding: 1.05rem 0.9rem;
+  isolation: isolate;
+}
+
+.live-pill {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  background: rgba(239, 68, 68, 0.24);
+  color: #fca5a5;
+  border: 1px solid rgba(252, 165, 165, 0.45);
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.35rem;
+}
+
+.live-stream-box h4 {
+  font-family: 'Amiri', serif;
+  font-size: 1.35rem;
+  margin: 0 0 0.25rem;
+  color: var(--white);
+}
+
+.live-stream-box p {
+  font-size: 0.79rem;
+  color: var(--lavender-pill);
+  margin: 0 0 0.85rem;
+  line-height: 1.45;
+}
+
+.btn-glass-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--royal-deep);
+  font-weight: 700;
+  font-size: 0.83rem;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.95), 0 6px 16px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-glass-white svg {
+  color: #dc2626;
+}
+
+.btn-glass-white:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.footer-social-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.footer-social-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 0.58rem 0.7rem;
+  font-size: clamp(0.72rem, 2.6vw, 0.8rem);
+  font-weight: 700;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  isolation: isolate;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-social-pill svg {
+  flex-shrink: 0;
+}
+
+.footer-social-pill:hover {
+  background-color: var(--white);
+  color: var(--royal-deep);
+  transform: translateY(-1px);
+}
+
+.footer-bottom-logo-wrap {
+  margin-top: 0.45rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.kaligrafi-footer-bottom-mask {
+  width: clamp(135px, 44%, 185px);
+  aspect-ratio: 2.35 / 1;
+  background: linear-gradient(180deg, #ffffff 0%, #dcd4ff 100%);
+  -webkit-mask-image: url('../images/logo pp kaligrafi.png');
+  mask-image: url('../images/logo pp kaligrafi.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  filter: drop-shadow(0 2px 8px rgba(17, 6, 48, 0.35));
+}
+
+/* =========================================================
+   FLOATING AUDIO & BOTTOM NAVIGATION (GLASSMORPHISM)
+   ========================================================= */
+.audio-fab {
+  position: fixed;
+  right: max(1rem, calc(50vw - 224px));
+  bottom: 4.85rem;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--glass-purple-tint);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 20px rgba(33, 15, 87, 0.28);
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.audio-fab.hidden,
+.bottom-nav.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+}
+
+.bottom-nav.hidden {
+  transform: translate(-50%, 16px);
+}
+
+.audio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.audio-bars i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  background: var(--lavender-pill);
+  border-radius: 2px;
+}
+
+.audio-fab.playing .audio-bars i:nth-child(1) {
+  animation: eq 0.7s infinite ease-in-out;
+}
+.audio-fab.playing .audio-bars i:nth-child(2) {
+  animation: eq 0.5s infinite ease-in-out 0.15s;
+}
+.audio-fab.playing .audio-bars i:nth-child(3) {
+  animation: eq 0.65s infinite ease-in-out 0.3s;
+}
+
+@keyframes eq {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 890;
+  width: calc(100% - 1.5rem);
+  max-width: 456px;
+  background: var(--glass-purple-tint);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  padding: 0.35rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 10px 28px rgba(33, 15, 87, 0.32);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.nav-link {
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  padding: 0.5rem 0.25rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--royal-deep);
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(17, 6, 48, 0.18);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
