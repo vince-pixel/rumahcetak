@@ -24,6 +24,9 @@
  let ORIG=null;
  const hex=v=>/^#[0-9a-fA-F]{6}$/.test(v||"")?v:null,num=(v,a,b,d)=>{v=+v;return isFinite(v)&&v>=a&&v<=b?v:d};
  const safeUrl=u=>/^https:\/\/[^\s"'()<>]+$/.test(u||"")?u:"";
+ // URL dari panel/database tidak boleh membawa skema berbahaya (javascript:, data:, //host) ke href/src.
+ const safeRel=u=>/^(?!\/\/)[\w\-./~%]+$/.test(u||"")&&!u.includes("..")?u:"";
+ const safeMedia=u=>safeUrl(u)||safeRel(u);
 
  function thumbOf(l){l=String(l||"");let m=l.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);if(m)return"https://img.youtube.com/vi/"+m[1]+"/hqdefault.jpg";
   m=l.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/);if(m)return"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w800";
@@ -84,19 +87,26 @@
   if(st.promo){const p=st.promo,t=today(),on=p.active&&(!p.start||t>=p.start)&&(!p.end||t<=p.end);
    S.promo=on&&p.long?{label:esc(p.label),long:fmt(p.long),short:fmt(p.short||p.long),href:/^(#[\w-]+|wa:[^\n]*|https:\/\/[^\s"'<>]+|[\w\-\/]+)$/.test(p.href||"")?p.href:"#paket",link:esc(p.link||"Lihat")}:{label:"",long:"",short:"",href:"#",link:""}}
   if(st.site)applySite(st.site)}
- function applyData(d){if(d.cats&&d.cats.length){S.cats=d.cats.map(c=>({id:c.id,name:sx(c.name),desc:sx(c.descr||"")}));
-   S.products=d.products.map(p=>({id:p.id,cat:p.cat,name:sx(p.name),title:sx(p.title||p.name),label0:sx(p.price_label||""),price:"",desc:sx(p.descr||""),demo:p.demo||undefined,video:p.video||"",tag:sx(p.tag||""),img:p.img||"",home:p.home?1:0,created:p.created_at||"",
-    unit:sx(p.unit||"pcs"),amt:+p.price||0,min:Math.max(1,+p.min_qty||1),tf:+p.tier_from||0,tp:+p.tier_price||0,images:Array.isArray(p.images)?p.images.filter(u=>typeof u==="string"&&/^https:\/\//.test(u)):[]}));
+ function applyData(d){if(Array.isArray(d.cats)){S.cats=d.cats.map(c=>({id:sx(c.id),name:sx(c.name),desc:sx(c.descr||"")}));
+   S.products=(d.products||[]).map(p=>({id:p.id,cat:sx(p.cat),name:sx(p.name),title:sx(p.title||p.name),label0:sx(p.price_label||""),price:"",desc:sx(p.descr||""),demo:safeMedia(p.demo)||undefined,video:safeUrl(p.video||""),tag:sx(p.tag||""),img:safeMedia(p.img),home:p.home?1:0,created:p.created_at||"",
+    unit:sx(p.unit||"pcs"),amt:+p.price||0,min:Math.max(1,+p.min_qty||1),tf:+p.tier_from||0,tp:+p.tier_price||0,images:Array.isArray(p.images)?p.images.map(safeMedia).filter(Boolean):[]}));
    S.products.forEach(p=>p.price=plabel(p))}
-  if(d.gal&&d.gal.length)S.gallery=d.gal.map(g=>({img:g.img||thumbOf(g.link),cap:sx(g.cap),title:sx(g.title||""),descr:sx(g.descr||""),link:safeUrl(g.link||"")}));
-  applySet(d.set);if(d.cats&&d.cats.length)applyPrices()}
+  if(Array.isArray(d.gal))S.gallery=d.gal.map(g=>({img:safeMedia(g.img)||thumbOf(g.link),cap:sx(g.cap),title:sx(g.title||""),descr:sx(g.descr||""),link:safeUrl(g.link||"")}));
+  applySet(d.set);if(Array.isArray(d.cats))applyPrices()}
  if(PV){const allowed=S.adminOrigins||[];window.addEventListener("message",e=>{if(!allowed.includes(e.origin)||!e.data||e.data.type!=="rc-preview")return;applySite(e.data.site)})}
  if(!B.url)return;
  const K="rc_catalog3",H={apikey:B.key,Authorization:"Bearer "+B.key};
  try{const c=JSON.parse(localStorage.getItem(K)||"null");if(c&&c.d)applyData(c.d)}catch(e){}
- const get=t=>fetch(B.url+"/rest/v1/"+t,{headers:H}).then(r=>{if(!r.ok)throw 0;return r.json()});
- Promise.all([get("categories?select=*&order=sort"),get("products?select=*&order=cat,sort,id"),get("settings?select=key,value").catch(()=>[]),get("gallery_items?select=*&order=sort,id").catch(()=>[])]).then(([cats,products,sets,gal])=>{
-  const set={};sets.forEach(x=>set[x.key]=x.value);if(!cats.length&&!Object.keys(set).length&&!gal.length)return;const d={cats,products,set,gal},j=JSON.stringify(d);
+ const get=t=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);
+  return fetch(B.url+"/rest/v1/"+t,{headers:H,signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).finally(()=>clearTimeout(tm))};
+ // Satu tabel gagal tidak membatalkan yang lain; yang gagal mempertahankan salinan terakhir.
+ Promise.allSettled([get("categories?select=*&order=sort"),get("products?select=*&order=cat,sort,id"),get("settings?select=key,value"),get("gallery_items?select=*&order=sort,id")]).then(rs=>{
+  const val=i=>rs[i].status==="fulfilled"?rs[i].value:null;
+  let prev={};try{prev=(JSON.parse(localStorage.getItem(K)||"null")||{}).d||{}}catch(e){}
+  const cats=val(0),products=val(1),sets=val(2),gal=val(3);
+  if(!cats&&!products&&!sets&&!gal)return;
+  const set=sets?Object.fromEntries(sets.map(x=>[x.key,x.value])):(prev.set||{});
+  const d={cats:cats&&products?cats:(prev.cats||null),products:cats&&products?products:(prev.products||[]),set,gal:gal||prev.gal||null},j=JSON.stringify(d);
   let old="";try{old=JSON.stringify((JSON.parse(localStorage.getItem(K)||"null")||{}).d||"")}catch(e){}
   if(j===old)return;
   try{localStorage.setItem(K,JSON.stringify({d}))}catch(e){return}
