@@ -4,7 +4,7 @@ const F={min:100,hemat:1650,biasa:2000}; // 1–99 lembar = jumlah x biasa; 100+
 const RP=n=>"Rp "+n.toLocaleString("id-ID");
 window.SITE = {
   brand:"Rumah Cetak", tagline:"Satu Tempat, Cetak Komplet.",
-  wa:"6281234567890", // format 62, tanpa + atau 0
+  wa:"62811143301", // cadangan bila panel tidak terjangkau; samakan dengan nomor WA di panel admin (format 62, tanpa + atau 0)
   url:"https://rumahcetak.my.id", // dipakai untuk link di pesan WhatsApp
   sb:{url:"https://yvceewejfaqxidnprvdc.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2Y2Vld2VqZmFxeGlkbnBydmRjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwNzEyNjUsImV4cCI6MjExMDY0NzI2NX0.Davm6iVfNMcwVn8C3gK1Uki0fRQAoiSDyHYvQM6UAF4"}, adminOrigins:["https://admin.rumahcetak.my.id"], // alamat panel admin yang boleh mengirim pratinjau langsung
   // Supabase: Project URL dan kunci publik (anon). Kosong = pelacakan/ulasan/rating nonaktif, katalog dari file ini
@@ -12,8 +12,8 @@ window.SITE = {
   demo:false, // true = DATA CONTOH berlabel, hanya untuk uji tampilan
   heroImg:"", // foto kartu hero, mis. "assets/img/hero.jpg"
   kurir:{"JNE":"https://www.jne.co.id/id/tracking/trace","J&T":"https://www.jet.co.id/track","SiCepat":"https://www.sicepat.com/checkAwb","AnterAja":"https://anteraja.id/tracking","Pos Indonesia":"https://www.posindonesia.co.id/id/tracking"},
-  promo:{label:"Promo Spesial",long:"Pesan Undangan Fisik min. 200 Pcs, <b>GRATIS Undangan Web Interaktif</b> senilai Rp 75.000!",short:"Cetak min. 200 pcs <b>Free Undangan Web!</b>",href:"#paket",link:"Klaim Kupon"}, // long kosong = bar disembunyikan
-  contact:{email:"",fb:"",igUrl:"",phone:"+62 812-3456-7890",hours:"Senin–Sabtu, 09.00–17.00",loc:"Jakarta, Indonesia"}, // email/fb/igUrl kosong = disembunyikan
+  promo:{label:"",long:"",short:"",href:"#paket",link:""}, // promo hanya dari panel admin (ada tanggal berakhir); cadangan sengaja kosong agar promo lama tidak tampil selamanya
+  contact:{email:"",fb:"",igUrl:"",phone:"",hours:"Senin–Sabtu, 09.00–17.00",loc:"Jatisari, Kedungreja, Cilacap, Jawa Tengah"}, // email/fb/igUrl/phone kosong = disembunyikan
   nav:[
     {t:"Layanan",href:"layanan/",menu:[
       {g:"Digital",items:[["Undangan Web","undangan-web/"],["Undangan Video","undangan-video/"],["Jasa Desain","jasa-desain/"]]},
