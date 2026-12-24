@@ -22,21 +22,9 @@ async function stats(){if(!live)return null;try{if(S.demo)return D.stats;const c
 const lc=s=>String(s).trim().toLowerCase();
 const nm=(o,f)=>{const r={};for(const k in o||{}){const x=lc(k);r[x]=r[x]==null?o[k]:f(r[x],o[k])}return r};
 const pn=n=>(S.products.find(p=>lc(p.name)==lc(n))||{name:n}).name;
-function carousel(list){const host=$("#testi");if(!host)return;$("#sec-testi").hidden=false;
- const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function carousel(list){const host=$("#testi");if(!host||!list.length)return;$("#sec-testi").hidden=false;
  const item=t=>`<figure class="card rvc"><blockquote>${esc(t.isi)}</blockquote><figcaption><span class="rt">${R.ic("star").repeat(Math.min(5,Math.max(1,+t.bintang||1)))}</span><br><b>${esc(t.nama)}</b> · ${esc(pn(t.produk))}${S.demo?" · contoh":" · Pembeli terverifikasi"}</figcaption></figure>`;
- const items=list.map(item);let user=false,vis=true,hold=false,tm;const run=!rm&&items.length>2;
- function apply(){const t=host.querySelector(".rv-t");if(!t)return;t.classList.toggle("paused",user||hold||!vis);const b=host.querySelector(".rv-p");if(b)b.textContent=user?"▶ Putar":"❚❚ Jeda"}
- function build(){if(items.length<=2){host.className="rv static";host.innerHTML=`<div class="rv-t">${items.join("")}</div>`;return}
-  host.className="rv "+(run?"run":"manual");host.innerHTML=`<div class="rv-win"><div class="rv-t">${(run?items.concat(items):items).join("")}</div></div>`+(run?'<div class="rv-c"><button type="button" class="ghost sm rv-p"></button></div>':"");
-  const win=host.querySelector(".rv-win"),t=host.querySelector(".rv-t"),cs=[...t.children],gap=parseFloat(getComputedStyle(t).rowGap)||16;
-  win.style.height=(cs[0].offsetHeight+cs[1].offsetHeight+gap)+"px";
-  if(run){const H=(t.scrollHeight+gap)/2;t.style.setProperty("--h",H+"px");t.style.animationDuration=Math.max(10,H/22)+"s"}apply()}
- host.onclick=e=>{if(e.target.closest(".rv-p")){user=!user;apply()}};
- host.onmouseenter=()=>{hold=true;apply()};host.onmouseleave=()=>{hold=false;apply()};host.onfocusin=host.onmouseenter;host.onfocusout=host.onmouseleave;
- host.ontouchstart=()=>{hold=true;apply();clearTimeout(tm)};host.ontouchend=()=>{clearTimeout(tm);tm=setTimeout(()=>{hold=false;apply()},2500)};
- if("IntersectionObserver" in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;apply()},{threshold:.2}).observe(host);
- let w=innerWidth;addEventListener("resize",()=>{if(innerWidth!=w){w=innerWidth;build()}});build()}
+ host.className="rv static";host.innerHTML=`<div class="rv-t">${list.map(item).join("")}</div>`}
 let R2={},SO={},V={},best=new Set,pop=new Set;
 function paint(){document.querySelectorAll(".prod").forEach(c=>{const n=lc(c.dataset.p),r=R2[n],so=SO[n]||0;
   c.querySelector(".meta").innerHTML=(r?`<span class="rt">${R.ic("star")}${r.avg} (${r.n})</span>`:"<span>Belum ada ulasan</span>")+(so?`<span>${so} terjual</span>`:"");

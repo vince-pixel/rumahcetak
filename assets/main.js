@@ -11,7 +11,10 @@ P.mail=P["undangan-fisik"];P["jasa-desain"]="M4 20l1-4L16 5l3 3L8 19z";
 const FF=S.calc.fisik,rp=n=>"Rp "+n.toLocaleString("id-ID");
 const IB=new URL(B+"assets/icons/",document.baseURI).href;
 const ic=(n,c="ic")=>`<i class="${c}" style="--m:url(${IB}${n}.svg)" aria-hidden="true"></i>`;
-const L=`<a class="logo" href="${B||'./'}"><img src="${B}assets/icons/logo.svg" alt="" width="42" height="42"><span class="lg"><b>${S.brand}</b><small>Studio &amp; Percetakan</small></span></a>`;
+{const mn=document.querySelector("main");if(mn){mn.id="konten";mn.tabIndex=-1}
+document.body.insertAdjacentHTML("afterbegin",'<a class="skip" href="#konten">Lewati ke konten</a>');
+document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa))}
+const L=`<a class="logo" aria-label="${S.brand} — beranda" href="${B||'./'}"><img src="${B}assets/icons/logo.svg" alt="" width="42" height="42"><span class="lg"><b>${S.brand}</b><small>Studio &amp; Percetakan</small></span></a>`;
 if(S.promo&&S.promo.long){const h0=S.promo.href||"#paket",h=/^wa:/.test(h0)?wa(h0.slice(3)):/^(https?:)?\/\//.test(h0)?h0:B+h0;document.body.insertAdjacentHTML("afterbegin",`<aside class="promo" aria-label="Pengumuman"><div class="pt"><span class="pl">${S.promo.label}</span> <span class="l">${S.promo.long}</span><span class="s">${S.promo.short}</span></div><a class="pbtn" href="${h}">${S.promo.link}<b aria-hidden="true">→</b></a></aside>`)}
 const dn=n=>n.menu?`<div class="dd"><a class="ddl" href="${B}${n.href}">${n.t}</a><button type="button" class="ddb" aria-expanded="false" aria-label="Submenu ${n.t}"></button><div class="sub">${n.menu.map(g=>`<div><h4>${g.g}</h4>${g.items.map(i=>i[1]?`<a href="${B}${i[1]}">${i[0]}</a>`:`<span class="soon">${i[0]} (segera hadir)</span>`).join("")}</div>`).join("")}</div></div>`:`<a href="${n.href[0]=="#"?(n.home?B+n.href:n.href):B+n.href}">${n.t}</a>`;
 $("#hdr").innerHTML=`${L}<nav id="nav" aria-label="Menu utama">${S.nav.map(dn).join("")}</nav><a class="btn wab" href="${wa('Halo Rumah Cetak, saya ingin konsultasi pesanan')}" aria-label="Konsultasi WA">${ic("chat")}<span>Konsultasi WA</span></a><button type="button" class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>`;
@@ -23,7 +26,11 @@ H.onmouseleave=()=>{if(hv.matches&&op&&!pin&&bg.offsetParent)set(false)};
 nv.onclick=e=>{const b=e.target.closest(".ddb");if(b){const d=b.parentElement,o=!d.classList.contains("open");d.classList.toggle("open",o);b.setAttribute("aria-expanded",o);return}if(e.target.closest("a"))set(false)};
 document.addEventListener("keydown",e=>{if(e.key=="Escape")set(false)});
 document.addEventListener("click",e=>{if(op&&!H.contains(e.target))set(false)});
-addEventListener("resize",()=>{if(!bg.offsetParent)set(false)})}
+addEventListener("resize",()=>{if(!bg.offsetParent)set(false)});
+{const here=location.pathname.replace(/index\.html$/,"");
+nv.querySelectorAll("a[href]").forEach(a=>{const u=new URL(a.href,location.href);
+ if(u.pathname.replace(/index\.html$/,"")===here&&!u.hash){a.classList.add("on");a.setAttribute("aria-current","page");
+  const d=a.closest(".dd");if(d)d.querySelector(".ddl").classList.add("on")}})}}
 const c=S.contact||{},soc=(n,h,i)=>h?`<a class="soc" href="${h}" target="_blank" rel="noopener" aria-label="${n}">${ic(i)}</a>`:"";
 const telN=String(c.phone||"").replace(/\D/g,"").replace(/^0/,"62");
 const colAbout=(S.tagline||(S.about&&S.about[0]))?`<div><h4>Tentang Kami</h4>${S.tagline?`<p class="ft">${S.tagline}</p>`:""}${S.about&&S.about[0]?`<p>${S.about[0]}</p>`:""}</div>`:"";
@@ -31,6 +38,8 @@ const colHours=c.hours?`<div><h4>Jam Layanan</h4><p>${c.hours}</p></div>`:"";
 const ctItems=[telN&&c.phone?`<a href="tel:+${telN}">${ic("phone")}${c.phone}</a>`:"",S.wa?`<a href="${wa('Halo')}">${ic("chat")}WhatsApp</a>`:"",c.email?`<a href="mailto:${c.email}">${ic("mail")}${c.email}</a>`:"",c.loc?`<span>${ic("pin")}${c.loc}</span>`:""].filter(Boolean).join("");
 const socs=soc("Facebook",c.fb,"fb")+soc("Instagram",c.igUrl,"ig");
 const colCt=(ctItems||socs)?`<div><h4>Hubungi Kami</h4>${ctItems}${socs?`<div class="socs">${socs}</div>`:""}</div>`:"";
+$("#ftr").insertAdjacentHTML("beforebegin",`<section class="fcta"><div class="fcta-in"><div><span class="lbl">Mulai dari Sini</span><h2>Punya Rencana Pernikahan atau Kemasan Usaha? <em>Ceritakan ke Kami.</em></h2><p>Konsultasi gratis lewat WhatsApp — tanya harga, bahan, atau minta contoh dulu juga boleh.</p></div><a class="btn y" href="${wa('Halo Rumah Cetak, saya ingin konsultasi pesanan')}">${ic("chat")}Chat WhatsApp</a></div></section>`);
+document.body.insertAdjacentHTML("beforeend",`<nav class="mcta" aria-label="Aksi cepat"><a class="btn wa" href="${wa('Halo Rumah Cetak, saya ingin konsultasi pesanan')}">${ic("chat")}WhatsApp</a><a class="btn soft" href="${B}layanan/">Lihat Layanan</a></nav>`);
 $("#ftr").innerHTML=`<div class="fbar">${L}<form class="ftrk" action="${B}lacak/"><b>Lacak pesanan</b><input name="kode" required autocomplete="off" placeholder="Masukkan kode pesanan" aria-label="Kode pesanan"><button class="btn y">Lacak</button></form></div><div class="fgrid">${colAbout}<div><h4>Tautan</h4><a href="${B}layanan/">Layanan</a><a href="${B}lacak/">Lacak Pesanan</a><a href="${B}galeri/">Galeri</a><a href="${B}#faq">FAQ</a></div>${colHours}${colCt}</div><small>© ${new Date().getFullYear()} ${S.brand} · Rapi, Cepat, Tepat.</small>`;
 /* tombol demo: langsung ke link demo (tab baru) */
 const demoMain=()=>S.heroDemo||(S.products.find(p=>p.demo)||{}).demo||"";
@@ -46,15 +55,24 @@ const card=p=>{const im=p.img?`<img src="${U(p.img)}" alt="${p.name}" loading="l
 return `<article class="card prod" id="${slug(p.name)}" data-p="${p.name}"><div class="pic">${im}<span class="bdg ${CL[p.cat]}">${cn(p.cat)}</span>${p.tag?`<em class="tag">${p.tag}</em>`:""}</div><div class="bd"><h3><a class="pl" href="${B}produk/?p=${slug(p.name)}">${p.title||p.name}</a></h3><p>${p.desc}</p><div class="meta"></div><div class="row"><b>${pp(p.price)}</b><span class="ra">${p.demo?`<a class="btn soft sm dmo" href="${U(p.demo)}" target="_blank" rel="noopener">${ic("mobile")}Coba Demo</a>`:""}<a class="go" href="${B}produk/?p=${slug(p.name)}" aria-label="Lihat ${p.name}">${ic("arrow")}</a></span></div></div></article>`};
 const RC=window.RC={card,ic,wa,ROOT,setDemo,slug,cn,rp:n=>"Rp "+Math.round(n).toLocaleString("id-ID"),U};setDemo();
 const set=(i,h)=>{const e=$(i);if(e)e.innerHTML=h};
-const g=$("#grid");if(g)g.innerHTML=S.products.filter(p=>p.cat===g.dataset.cat).map(card).join("");
+const emptyBox=(t,p)=>`<div class="empty">${ic("paper","ic big")}<h3>${t}</h3><p>${p}</p><a class="btn wa" href="${wa('Halo Rumah Cetak, saya ingin bertanya')}">${ic("chat")}Tanya via WhatsApp</a></div>`;
+const g=$("#grid");if(g){const l=S.products.filter(p=>p.cat===g.dataset.cat);g.innerHTML=l.length?l.map(card).join(""):emptyBox("Belum ada produk di sini","Daftar produk kategori ini sedang kami siapkan. Tanya langsung lewat WhatsApp, kami bantu carikan yang cocok.")}
 let fil="all",srt=null;const tabs=[["all","Semua"],["undangan-web","Undangan Web"],["undangan-video","Undangan Video"],["undangan-fisik","Undangan Fisik"],["umkm","Kemasan UMKM"]];
 const drawPort=()=>{const pg=$("#port");if(!pg)return;let l=S.products.filter(p=>p.home&&(fil=="all"||p.cat==fil));if(srt)l=[...l].sort((a,b)=>srt(b)-srt(a));
- pg.innerHTML=l.map(card).join("");$("#ptabs").innerHTML=tabs.map(t=>`<button type="button" data-f="${t[0]}" aria-pressed="${fil==t[0]}">${t[1]}</button>`).join("");RC.refill&&RC.refill()};
+ pg.innerHTML=l.length?l.map(card).join(""):emptyBox("Belum ada contoh di kategori ini","Contoh karya kategori ini sedang kami siapkan. Lihat kategori lain, atau tanya langsung lewat WhatsApp.");$("#ptabs").innerHTML=tabs.map(t=>`<button type="button" data-f="${t[0]}" aria-pressed="${fil==t[0]}">${t[1]}</button>`).join("");RC.refill&&RC.refill()};
 RC.setSort=f=>{srt=f;drawPort()};if($("#ptabs"))$("#ptabs").onclick=e=>{const b=e.target.closest("[data-f]");if(b){fil=b.dataset.f;drawPort()}};drawPort();
-const catCard=(x,href)=>`<a class="card cat" href="${href}"><div class="pic">${x.img?`<img src="${U(x.img)}" alt="${x.name}" loading="lazy">`:`<div class="ph">${ic(x.id,"ic big")}</div>`}</div><div class="bd"><h3>${x.name}</h3><p>${x.desc}</p></div></a>`;
-set("#cats",S.cats.map(x=>catCard(x,B+x.id+"/")).join(""));
+const CATFEAT={"undangan-fisik":["Kertas Jasmine, Kraft, Art Carton & Linen","Gratis plastik & label nama tamu","Harga hemat mulai 100 lembar"],
+"undangan-web":["Musik, RSVP & peta lokasi","Nama tamu bisa diganti-ganti","Aktif minimal 12 bulan"],
+"undangan-video":["Vertikal 1080p, siap reels & story","Animasi teks, foto & musik","Cocok dibagikan ke grup WhatsApp"],
+umkm:["Stiker label kiss-cut siap tempel","Kartu ucapan & nota usaha","Bantu penataan logo & nomor WA"],
+"jasa-desain":["Desain custom sesuai tema & warna","Untuk undangan, label, dan kemasan","Revisi draf sampai puas"]};
+const catCard=(x,href,i=0)=>`<a class="card cat${i%2?" alt":""}" href="${href}"><div class="bd"><span class="cic">${ic(x.id)}</span><h3>${x.name}</h3><p>${x.desc}</p>${(CATFEAT[x.id]||[]).length?`<ul>${CATFEAT[x.id].map(f=>`<li>${ic("check")}<span>${f}</span></li>`).join("")}</ul>`:""}</div><div class="pic">${x.img?`<img src="${U(x.img)}" alt="${x.name}" loading="lazy">`:`<div class="ph">${ic(x.id,"ic big")}</div>`}</div></a>`;
+{const order=["undangan-fisik","undangan-web","undangan-video","umkm"];
+const main=S.cats.filter(x=>order.includes(x.id)).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+const rest=S.cats.filter(x=>!order.includes(x.id));
+set("#cats",`<div class="cats">${main.map((x,i)=>catCard(x,B+x.id+"/",i)).join("")}</div>`+rest.map(x=>`<a class="cat-wide" href="${B}${x.id}/"><span class="cic">${ic(x.id)}</span><span><h3>${x.name}</h3><p>${x.desc}</p></span><span class="go">${ic("arrow")}</span></a>`).join(""))}
 const cf=id=>S.cats.find(c=>c.id==id.replace("/",""))||{};
-set("#svc",S.nav[0].menu.map(g=>`<h2 class="gh">${g.g}</h2><div class="cats">${g.items.map(i=>i[1]?catCard(Object.assign({},cf(i[1]),{name:i[0]}),B+i[1]):`<div class="card cat soonc"><div class="pic"><div class="ph">${ic("tag","ic big")}</div></div><div class="bd"><h3>${i[0]}</h3><p>Segera hadir.</p></div></div>`).join("")}</div>`).join(""));
+set("#svc",S.nav[0].menu.map(g=>`<h2 class="gh">${g.g}</h2><div class="cats">${g.items.map((i,ix)=>i[1]?catCard(Object.assign({},cf(i[1]),{name:i[0]}),B+i[1],ix):`<div class="card cat soonc"><div class="pic"><div class="ph">${ic("tag","ic big")}</div></div><div class="bd"><h3>${i[0]}</h3><p>Segera hadir.</p></div></div>`).join("")}</div>`).join(""));
 {const fp=S.products.filter(p=>p.cat==="undangan-fisik"&&p.amt>0);let bst=null;fp.forEach(p=>{const u=p.tf&&p.tp>0&&p.tp<p.amt?[p.tp,p.tf]:[p.amt,p.min||1];if(!bst||u[0]<bst[0])bst=u});
  if(bst){set("#hb",`${rp(bst[0])}/lembar`);set("#hm",bst[1]>1?`min. ${bst[1]} lembar`:"")}else{set("#hb",`${rp(FF.hemat)}/lembar`);set("#hm",`min. ${FF.min} lembar`)}
  const f0=fp.find(p=>p.tf&&p.tp>0);set("#fnote",f0?`Pilih jenis kertas. ${rp(f0.amt)}/lembar untuk 1–${f0.tf-1} lembar, ${rp(f0.tp)}/lembar mulai ${f0.tf} lembar.`:"Pilih jenis kertas yang Anda butuhkan.")}
@@ -67,11 +85,11 @@ if($("#bundles")){$("#bundles").onclick=e=>{const b=e.target.closest(".bund");if
 set("#steps",S.steps.map((s,i)=>`<li class="st"><i>${i+1}</i><div><h4>${s[0]}</h4><p>${s[1]}</p></div></li>`).join(""));
 set("#faqlist",S.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join(""));
 set("#about",S.about.map(x=>`<p>${x}</p>`).join(""));
-set("#gal",(S.gallery.length?S.gallery:Array(6).fill(0)).map(x=>{if(!x)return `<figure class="card"><div class="pic"><div class="ph">${ic("paper","ic big")}<span>Dokumentasi segera hadir</span></div></div></figure>`;
+set("#gal",S.gallery.length?S.gallery.map(x=>{
  const im=x.img?`<img src="${U(x.img)}" alt="${x.title||x.cap||""}" loading="lazy" referrerpolicy="no-referrer">`:`<div class="ph">${ic(x.link?"play":"paper","ic big")}<span>${x.link?"Buka tautan":""}</span></div>`;
  const tx=`${x.title?`<h3>${x.title}</h3>`:""}${x.cap?`<p class="gc">${x.cap}</p>`:""}${x.descr?`<p class="gd">${x.descr}</p>`:""}`;
  const inner=`<div class="pic">${im}</div>${tx?`<figcaption>${tx}</figcaption>`:""}`;
- return `<figure class="card gal">${x.link?`<a class="gl" href="${x.link}" target="_blank" rel="noopener noreferrer">${inner}</a>`:inner}</figure>`}).join(""));
+ return `<figure class="card gal">${x.link?`<a class="gl" href="${x.link}" target="_blank" rel="noopener noreferrer">${inner}</a>`:inner}</figure>`}).join(""):emptyBox("Foto hasil cetak segera tampil","Kami sedang menyiapkan dokumentasi hasil cetak terbaru. Sementara itu, minta contoh foto langsung lewat WhatsApp."));
 if(S.heroImg&&$("#himg"))$("#himg").insertAdjacentHTML("afterbegin",`<img src="${U(S.heroImg)}" alt="Hasil cetak Rumah Cetak">`);
 /* kalkulator: daftar dari katalog produk (harga, minimal, harga hemat) */
 const E=$("#calc");
