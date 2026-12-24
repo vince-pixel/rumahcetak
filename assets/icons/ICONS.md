@@ -5,9 +5,10 @@ Ganti berkas dengan **nama yang sama** (format SVG). Ikon UI memakai satu warna:
 |---|---|---|---|
 | logo.svg | Logo header & footer | 42 x 42 px | 48 x 48 (persegi) |
 | favicon.svg | Ikon tab browser | 16-32 px | 48 x 48 |
-| favicon-16/32/48.png | Ikon tab (cadangan) | 16 / 32 / 48 px | sama dengan nama |
-| favicon-180.png | Ikon layar utama iOS | 180 x 180 px | sama dengan nama |
-| favicon-192.png, favicon-512.png | Ikon aplikasi Android | 192 / 512 px | sama dengan nama |
+| favicon-32.png | Ikon tab (cadangan PNG) | 32 x 32 px | 32 x 32 |
+| apple-touch-icon.png | Ikon layar utama iOS | 180 x 180 px | 180 x 180 |
+| icon-192.png, icon-512.png | Ikon aplikasi Android (manifest) | 192 / 512 px | sama dengan nama |
+| icon-maskable-512.png | Ikon Android maskable (latar penuh) | 512 x 512 px | 512 x 512 |
 | chat.svg | WhatsApp / chat / tombol konsultasi | 20 x 20 px | 24 x 24 |
 | phone.svg | Telepon | 20 x 20 px | 24 x 24 |
 | pin.svg | Lokasi | 20 x 20 px | 24 x 24 |
@@ -24,3 +25,5 @@ Ganti berkas dengan **nama yang sama** (format SVG). Ikon UI memakai satu warna:
 | play.svg, close.svg, chev.svg | Cadangan | 20 x 20 px | 24 x 24 |
 
 Setelah mengganti berkas, tekan Ctrl+F5 agar cache browser diperbarui.
+
+Catatan: berkas lama `favicon-16/32/48/180/192/512.svg` adalah ekspor CorelDRAW (UTF-16, potret A4) yang tidak dikenali HP dan sudah tidak dirujuk halaman mana pun; aman dihapus.
