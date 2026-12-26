@@ -11,8 +11,14 @@ orders:{"RC-DEMO":{ok:1,tipe:"fisik",produk:"Jasmine",tahap:"Dikirim",update:"9 
 async function api(a,p={},body){
  if(S.demo){if(a=="order")return D.orders[String(p.kode||"").toUpperCase()]||{ok:0};if(a=="stats")return D.stats;return {ok:1}}
  if(!SB.url)throw 0;
+ if(a=="client"){const c=await rpc("track_client",{p_code:String(p.kode||"")});
+  if(!c||!Array.isArray(c.orders))return {ok:0};
+  return {ok:1,client:true,name:c.name||"",orders:c.orders.map(o=>{const t=o.type=="umkm"?"fisik":o.type;
+   return {code:o.code,tipe:t,produk:o.product,qty:o.qty,tahap:(LAB[t]||LAB.fisik)[o.stage]||o.stage,
+    stageRaw:o.stage,update:tgl(o.updated),catatan:o.note,kurir:o.courier,resi:o.resi,link:o.link,
+    deadline:o.deadline?tgl(o.deadline):""}})}}
  if(a=="order"){const o=await rpc("track_order",{p_code:String(p.kode||"")});if(!o)return {ok:0};const t=o.type=="umkm"?"fisik":o.type;
-  return {ok:1,tipe:t,produk:o.product,tahap:(LAB[t]||LAB.fisik)[o.stage]||o.stage,update:tgl(o.updated),catatan:o.note,kurir:o.courier,resi:o.resi,link:o.link}}
+  return {ok:1,tipe:t,produk:o.product,tahap:(LAB[t]||LAB.fisik)[o.stage]||o.stage,stageRaw:o.stage,update:tgl(o.updated),catatan:o.note,kurir:o.courier,resi:o.resi,link:o.link}}
  if(a=="stats")return rpc("public_stats");
  if(a=="review"){const r=await rpc("submit_review",{p_code:body.kode,p_stars:body.bintang,p_body:body.isi});return {ok:r.ok,error:r.err}}
  return {ok:0}}
@@ -40,18 +46,59 @@ document.addEventListener("click",e=>{const a=e.target.closest(".prod a,.prod bu
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,1)}catch(_){}
  let dv="";try{dv=localStorage.getItem("rc_dev")||("d"+Math.random().toString(36).slice(2)+Date.now().toString(36));localStorage.setItem("rc_dev",dv)}catch(_){dv="d"+Math.random().toString(36).slice(2)+"anon"}
  fetch(SB.url+"/rest/v1/rpc/track_click",{method:"POST",keepalive:true,headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json"},body:JSON.stringify({p_product:n,p_device:dv})}).catch(()=>{})});
+/* Pesanan Saya: kode yang pernah valid tersimpan di perangkat ini saja */
+const OKEY="rc_orders_v1";
+const loadOrders=()=>{try{const a=JSON.parse(localStorage.getItem(OKEY)||"[]");return Array.isArray(a)?a.filter(x=>x&&x.code):[]}catch(e){return[]}};
+const saveOrders=a=>{try{localStorage.setItem(OKEY,JSON.stringify(a.slice(0,20)))}catch(e){}};
+window.RCOrders={count:()=>loadOrders().length,list:loadOrders};
 const tf=$("#trk-form");
 if(tf){const out=$("#trk-out"),inp=tf.kode,ST={fisik:["Diterima","Draf","Revisi","Cetak","Dikirim","Selesai"],web:["Diterima","Draf","Revisi","Pembuatan","Link aktif","Selesai"],video:["Diterima","Draf","Revisi","Rendering","Siap diunduh","Selesai"]};ST.umkm=ST.fisik;
- const run=async k=>{k=k.trim().toUpperCase();if(!k)return;out.innerHTML="<p>Mencari…</p>";
-  try{const o=await api("order",{kode:k});
-   if(!o||!o.ok){out.innerHTML=`<div class="glass pad"><h3>Kode tidak ditemukan</h3><p>Periksa kembali kodenya, atau tanyakan lewat WhatsApp.</p><a class="btn" href="${R.wa("Halo, saya mau cek pesanan "+k)}">Tanya via WhatsApp</a></div>`;return}
-   const st=ST[o.tipe]||ST.fisik,i=Math.max(st.indexOf(o.tahap),0);
-   const li=st.map((s,j)=>`<li class="${j<i?"done":j==i?"now":""}"><span>${j<i?R.ic("check"):j+1}</span>${esc(s)}</li>`).join("");let ex="";
+ const orderCard=(o,codeForReview)=>{const st=ST[o.tipe]||ST.fisik,i=Math.max(st.indexOf(o.tahap),0);
+   const li=st.map((x,j)=>`<li class="${j<i?"done":j==i?"now":""}"><span>${j<i?R.ic("check"):j+1}</span>${esc(x)}</li>`).join("");
+   let ex="";
    if(safe(o.link))ex+=`<p><a class="btn" href="${esc(safe(o.link))}" target="_blank" rel="noopener">Buka tautan</a> <button type="button" class="btn ghost" data-copy="${esc(safe(o.link))}">Salin tautan</button></p>`;
    if(o.resi){const kl=safe((S.kurir||{})[o.kurir]);ex+=`<p>${R.ic("truck")} ${esc(o.kurir||"Kurir")}: <b>${esc(o.resi)}</b> <button type="button" class="btn ghost" data-copy="${esc(o.resi)}">Salin resi</button> ${kl?`<a class="btn" href="${esc(kl)}" target="_blank" rel="noopener">Lacak di situs kurir</a>`:""}</p>`}
-   if(o.tahap=="Selesai")ex+=`<p><a class="btn y" href="${B}ulasan/?kode=${encodeURIComponent(k)}">Tulis ulasan</a></p>`;
-   out.innerHTML=`<div class="glass pad"><h3>${esc(o.produk||"Pesanan")} · ${esc(k)}</h3><ol class="stp">${li}</ol><p>Tahap: <b>${esc(o.tahap)}</b>${o.update?` · diperbarui ${esc(o.update)}`:""}</p>${o.catatan?`<p>${esc(o.catatan)}</p>`:""}${ex}</div>`}
-  catch(e){out.innerHTML=`<div class="glass pad"><p>Layanan pelacakan belum aktif atau sedang bermasalah. Tanyakan lewat WhatsApp.</p><a class="btn" href="${R.wa("Halo, saya mau cek pesanan "+k)}">Tanya via WhatsApp</a></div>`}};
+   const acts=(o.tahap==="Selesai"&&codeForReview)?`<div class="order-acts"><a class="btn y" href="${B}ulasan/?kode=${encodeURIComponent(codeForReview)}">Tulis ulasan</a></div>`:"";
+   return `<article class="order-card"><h3>${esc(o.produk||"Pesanan")}${o.qty?` <small>× ${esc(o.qty)}</small>`:""}</h3>
+   <p class="order-meta">Tahap: <b>${esc(o.tahap)}</b>${o.update?` · diperbarui ${esc(o.update)}`:""}${o.deadline?` · tenggat ${esc(o.deadline)}`:""}</p>
+   <ol class="stp">${li}</ol>${o.catatan?`<p>${esc(o.catatan)}</p>`:""}${ex}${acts}</article>`};
+ const remember=(k,product,stage,updated)=>{const a=loadOrders().filter(x=>x.code!==k);
+   a.unshift({code:k,product,stage,updated:updated||""});saveOrders(a);drawSaved();
+   if(window.RCCart)window.RCCart.render()};
+ const run=async k=>{k=k.trim().toUpperCase();if(!k)return;out.innerHTML="<p>Mencari…</p>";
+  try{
+   /* 1 kode klien -> semua pesanannya. Kode pesanan lama tetap bisa (fallback). */
+   let c=null;try{c=await api("client",{kode:k})}catch(e){c=null}
+   if(c&&c.ok){
+     if(!c.orders.length){out.innerHTML=`<div class="glass pad"><h3>Belum ada pesanan</h3><p>Kode klien <b>${esc(k)}</b> valid, tetapi belum ada pesanan yang tercatat. Tanyakan lewat WhatsApp bila ini tidak sesuai.</p><a class="btn" href="${R.wa("Halo, saya mau cek pesanan dengan kode klien "+k)}">Tanya via WhatsApp</a></div>`;
+       remember(k,c.name?("Pesanan "+c.name):"Pesanan Saya","","");return}
+     out.innerHTML=`<h2 class="gh">Semua Pesanan Anda${c.name?" · "+esc(c.name):""}</h2><div class="order-cards">${c.orders.map(o=>orderCard(o,o.code)).join("")}</div>`;
+     const act=c.orders.find(o=>o.tahap!=="Selesai")||c.orders[0];
+     remember(k,(c.name?c.name+" · ":"")+c.orders.length+" pesanan",act.tahap,act.update);return}
+   const o=await api("order",{kode:k});
+   if(!o||!o.ok){out.innerHTML=`<div class="glass pad"><h3>Kode tidak ditemukan</h3><p>Periksa kembali kode klien Anda, atau tanyakan lewat WhatsApp.</p><a class="btn" href="${R.wa("Halo, saya mau cek pesanan "+k)}">Tanya via WhatsApp</a></div>`;return}
+   out.innerHTML=`<div class="order-cards">${orderCard(o,k)}</div>`;
+   remember(k,o.produk||"Pesanan",o.tahap,o.update)}
+  catch(e){out.innerHTML=`<div class="glass pad"><p>Layanan Pesanan Saya belum aktif atau sedang bermasalah. Tanyakan lewat WhatsApp.</p><a class="btn" href="${R.wa("Halo, saya mau cek pesanan "+k)}">Tanya via WhatsApp</a></div>`}};
+ const savedHost=$("#saved-orders");
+ function drawSaved(){if(!savedHost)return;const a=loadOrders();
+  savedHost.innerHTML=a.length?`<h2 class="gh">Pesanan Tersimpan di Perangkat Ini</h2><ul class="saved-list">${a.map(x=>
+   `<li><button type="button" class="saved-open" data-code="${esc(x.code)}"><span class="saved-main"><b>${esc(x.product)}</b><small>${esc(x.code)}${x.updated?" · diperbarui "+esc(x.updated):""}</small></span><span class="saved-stage">${esc(x.stage||"")}</span></button><button type="button" class="saved-del" data-del="${esc(x.code)}" aria-label="Hapus kode ${esc(x.code)} dari perangkat ini">${R.ic("close")}</button></li>`).join("")}</ul>`:""}
+ if(savedHost){drawSaved();
+  savedHost.onclick=e=>{const del=e.target.closest("[data-del]"),op=e.target.closest("[data-code]");
+   if(del){saveOrders(loadOrders().filter(x=>x.code!==del.dataset.del));drawSaved();
+    if(window.RCCart)window.RCCart.render();return}
+   if(op){inp.value=op.dataset.code;run(op.dataset.code);
+    document.getElementById("trk-out").scrollIntoView({behavior:"smooth",block:"start"})}};
+  /* segarkan status terakhir tiap kode tersimpan (memakai kode itu sendiri) */
+  (async()=>{let changed=false;const a=loadOrders();
+   for(const x of a){try{let c=null;try{c=await api("client",{kode:x.code})}catch(e){}
+     if(c&&c.ok){const act=c.orders.find(o=>o.tahap!=="Selesai")||c.orders[0];
+       const prod=(c.name?c.name+" · ":"")+c.orders.length+" pesanan";
+       if(act&&(act.tahap!==x.stage||prod!==x.product)){x.stage=act.tahap;x.product=prod;x.updated=act.update||x.updated;changed=true}continue}
+     const o=await api("order",{kode:x.code});
+     if(o&&o.ok&&(o.tahap!==x.stage||o.produk!==x.product)){x.stage=o.tahap;x.product=o.produk||x.product;x.updated=o.update||x.updated;changed=true}}catch(e){}}
+   if(changed){saveOrders(a);drawSaved()}})()}
  tf.onsubmit=e=>{e.preventDefault();history.replaceState(null,"","?kode="+encodeURIComponent(inp.value.trim()));run(inp.value)};
  const q=new URLSearchParams(location.search).get("kode");if(q){inp.value=q;run(q)}
  out.onclick=e=>{const b=e.target.closest("[data-copy]");if(b)navigator.clipboard.writeText(b.dataset.copy).then(()=>b.textContent="Tersalin ✓")}}
